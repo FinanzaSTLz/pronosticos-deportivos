@@ -8,96 +8,96 @@ st.set_page_config(page_title="SportsAI Pro", page_icon="⚡", layout="centered"
 
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
-    html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-    .stApp { background: radial-gradient(circle at top right, #111827, #090d16 70%); color: #f8fafc; }
-    .hero-header {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 18px;
-        padding: 20px 24px;
-        margin-bottom: 20px;
-        backdrop-filter: blur(10px);
-    }
-    .hero-title {
-        font-size: 1.75rem;
-        font-weight: 800;
-        background: linear-gradient(90deg, #34d399, #60a5fa);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin: 0;
-    }
-    .hero-sub { color: #94a3b8; font-size: 0.9rem; margin-top: 4px; }
-    .parlay-box {
-        background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), rgba(234, 88, 12, 0.08));
-        border: 1px solid rgba(245, 158, 11, 0.35);
-        border-radius: 16px;
-        padding: 18px 20px;
-        margin-bottom: 22px;
-    }
-    .parlay-title {
-        color: #fbbf24;
-        font-weight: 800;
-        font-size: 1.05rem;
-        margin-bottom: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-    .parlay-item {
-        background: rgba(15, 23, 42, 0.65);
-        border-radius: 10px;
-        padding: 10px 14px;
-        margin-top: 8px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-left: 3px solid #f59e0b;
-    }
-    .match-card {
-        background: rgba(30, 41, 59, 0.45);
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 18px;
-        padding: 20px;
-        margin-bottom: 16px;
-        backdrop-filter: blur(12px);
-    }
-    .match-teams {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        text-align: center;
-        margin-bottom: 16px;
-    }
-    .team-name { font-size: 1.05rem; font-weight: 700; color: #f1f5f9; width: 38%; }
-    .score-pill {
-        background: rgba(15, 23, 42, 0.9);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        padding: 8px 14px;
-        border-radius: 12px;
-        font-size: 1.15rem;
-        font-weight: 800;
-        color: #38bdf8;
-    }
-    .score-label { font-size: 0.65rem; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 2px; }
-    .badge-alta { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .badge-media { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .badge-parejo { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .verdict-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: rgba(15, 23, 42, 0.6);
-        padding: 12px 16px;
-        border-radius: 12px;
-        margin-top: 12px;
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    .pick-highlight { font-size: 1rem; font-weight: 800; color: #ffffff; }
-    .ou-tag { font-size: 0.82rem; color: #94a3b8; background: rgba(255, 255, 255, 0.05); padding: 4px 10px; border-radius: 8px; }
-    .prob-bar-bg { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; margin-top: 10px; }
-    .prob-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #3b82f6); border-radius: 999px; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+.stApp { background: radial-gradient(circle at top right, #111827, #090d16 70%); color: #f8fafc; }
+.hero-header {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+.hero-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #34d399, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+}
+.hero-sub { color: #94a3b8; font-size: 0.9rem; margin-top: 4px; }
+.parlay-box {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), rgba(234, 88, 12, 0.08));
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+}
+.parlay-title {
+    color: #fbbf24;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.parlay-item {
+    background: rgba(15, 23, 42, 0.65);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 3px solid #f59e0b;
+}
+.match-card {
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(12px);
+}
+.match-teams {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 16px;
+}
+.team-name { font-size: 1.05rem; font-weight: 700; color: #f1f5f9; width: 38%; }
+.score-pill {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #38bdf8;
+}
+.score-label { font-size: 0.65rem; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 2px; }
+.badge-alta { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+.badge-media { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+.badge-parejo { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+.verdict-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.pick-highlight { font-size: 1rem; font-weight: 800; color: #ffffff; }
+.ou-tag { font-size: 0.82rem; color: #94a3b8; background: rgba(255, 255, 255, 0.05); padding: 4px 10px; border-radius: 8px; }
+.prob-bar-bg { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.prob-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #3b82f6); border-radius: 999px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -138,8 +138,8 @@ def obtener_badge_html(prob):
 
 st.markdown("""
 <div class="hero-header">
-    <div class="hero-title">⚡ SPORTS AI · PROYECCIONES</div>
-    <div class="hero-sub">Modelos estadísticos en tiempo real · Monte Carlo & Distribución de Poisson</div>
+<div class="hero-title">⚡ SPORTS AI · PROYECCIONES</div>
+<div class="hero-sub">Modelos estadísticos en tiempo real · Monte Carlo & Distribución de Poisson</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -213,25 +213,9 @@ if len(analisis_partidos) >= 2:
 
     items_html = ""
     for idx, tp in enumerate(top_picks, 1):
-        items_html += f"""
-        <div class="parlay-item">
-            <div>
-                <div style="font-weight:700; color:#f8fafc; font-size:0.92rem;">{idx}. {tp['pick']}</div>
-                <div style="font-size:0.78rem; color:#94a3b8;">{tp['local']} vs {tp['visita']}</div>
-            </div>
-            <div style="font-weight:800; color:#fbbf24; font-size:0.95rem;">{tp['prob']}%</div>
-        </div>
-        """
+        items_html += f'<div class="parlay-item"><div><div style="font-weight:700; color:#f8fafc; font-size:0.92rem;">{idx}. {tp["pick"]}</div><div style="font-size:0.78rem; color:#94a3b8;">{tp["local"]} vs {tp["visita"]}</div></div><div style="font-weight:800; color:#fbbf24; font-size:0.95rem;">{tp["prob"]}%</div></div>'
 
-    st.markdown(f"""
-    <div class="parlay-box">
-        <div class="parlay-title">
-            <span>🔥 PARLAY DEL DÍA (TOP PICKS)</span>
-            <span style="font-size:0.82rem; background:rgba(245,158,11,0.2); padding:3px 10px; border-radius:999px;">Acierto comb: {round(prob_comb*100, 1)}%</span>
-        </div>
-        {items_html}
-    </div>
-    """, unsafe_allow_html=True)
+    st.markdown(f'<div class="parlay-box"><div class="parlay-title"><span>🔥 PARLAY DEL DÍA (TOP PICKS)</span><span style="font-size:0.82rem; background:rgba(245,158,11,0.2); padding:3px 10px; border-radius:999px;">Acierto comb: {round(prob_comb*100, 1)}%</span></div>{items_html}</div>', unsafe_allow_html=True)
 
 mostrados = 0
 for item in analisis_partidos:
@@ -240,29 +224,20 @@ for item in analisis_partidos:
     mostrados += 1
     badge = obtener_badge_html(item["prob"])
 
-    st.markdown(f"""
-    <div class="match-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <span style="font-size:0.75rem; color:#64748b; font-weight:600;">{item['detalle']}</span>
-            {badge}
-        </div>
-        <div class="match-teams">
-            <div class="team-name">{item['local']}</div>
-            <div class="score-pill">
-                <span class="score-label">Proyección</span>
-                {item['marcador']}
-            </div>
-            <div class="team-name">{item['visita']}</div>
-        </div>
-        <div class="prob-bar-bg">
-            <div class="prob-bar-fill" style="width: {min(int(item['prob']), 100)}%;"></div>
-        </div>
-        <div class="verdict-row">
-            <div class="pick-highlight">🎯 {item['pick']}</div>
-            <div class="ou-tag">{item['extra']}</div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+    card_html = (
+        f'<div class="match-card">'
+        f'<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">'
+        f'<span style="font-size:0.75rem; color:#64748b; font-weight:600;">{item["detalle"]}</span>{badge}</div>'
+        f'<div class="match-teams">'
+        f'<div class="team-name">{item["local"]}</div>'
+        f'<div class="score-pill"><span class="score-label">Proyección</span>{item["marcador"]}</div>'
+        f'<div class="team-name">{item["visita"]}</div></div>'
+        f'<div class="prob-bar-bg"><div class="prob-bar-fill" style="width: {min(int(item["prob"]), 100)}%;"></div></div>'
+        f'<div class="verdict-row">'
+        f'<div class="pick-highlight">🎯 {item["pick"]}</div>'
+        f'<div class="ou-tag">{item["extra"]}</div></div></div>'
+    )
+    st.markdown(card_html, unsafe_allow_html=True)
 
 if mostrados == 0:
     st.warning("Ningún partido de hoy supera el filtro del 55%. Desactiva el interruptor superior para ver todos los juegos.")
