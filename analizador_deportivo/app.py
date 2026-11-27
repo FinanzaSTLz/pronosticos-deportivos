@@ -1,3 +1,4 @@
+import unicodedata
 import streamlit as st
 from extractores.espn import obtener_cartelera_con_cuotas
 from extractores.avanzadas import obtener_metricas_futbol, obtener_ratings_nba, obtener_metricas_nhl
@@ -118,6 +119,12 @@ MAPA_LIGAS = {
     "🇧🇷 Brasileirão": "futbol_brasileirao"
 }
 
+def normalizar_texto(texto):
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto.lower())
+        if unicodedata.category(c) != "Mn"
+    )
+
 @st.cache_data(ttl=600)
 def cargar_datos_cacheados(liga):
     partidos = obtener_cartelera_con_cuotas(liga)
@@ -150,6 +157,12 @@ with col_btn:
     if st.button("🔄 Actualizar", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
+
+busqueda = st.text_input(
+    "Buscar partido o equipo",
+    placeholder="🔍 Buscar equipo (ej. Celtics, Madrid, Arsenal, Oilers...)",
+    label_visibility="collapsed"
+)
 
 solo_alta_confianza = st.toggle("Filtrar solo jugadas sólidas (Probabilidad ≥ 55%)", value=False)
 liga_codigo = MAPA_LIGAS[seleccion_nombre]
@@ -205,7 +218,8 @@ for p in partidos:
             "detalle": f"L {r['prob_local']}% · E {r['prob_empate']}% · V {r['prob_visita']}%"
         })
 
-if len(analisis_partidos) >= 2:
+# --- PARLAY DEL DÍA (Se oculta automáticamente mientras buscas un equipo específico) ---
+if len(analisis_partidos) >= 2 and not busqueda.strip():
     top_picks = sorted(analisis_partidos, key=lambda x: x["prob"], reverse=True)[:3]
     prob_comb = 1.0
     for tp in top_picks:
@@ -217,10 +231,18 @@ if len(analisis_partidos) >= 2:
 
     st.markdown(f'<div class="parlay-box"><div class="parlay-title"><span>🔥 PARLAY DEL DÍA (TOP PICKS)</span><span style="font-size:0.82rem; background:rgba(245,158,11,0.2); padding:3px 10px; border-radius:999px;">Acierto comb: {round(prob_comb*100, 1)}%</span></div>{items_html}</div>', unsafe_allow_html=True)
 
+# --- LISTADO DE TARJETAS FILTRADAS ---
+termino = normalizar_texto(busqueda.strip())
 mostrados = 0
+
 for item in analisis_partidos:
     if solo_alta_confianza and item["prob"] < 55:
         continue
+    if termino:
+        texto_partido = normalizar_texto(f"{item['local']} {item['visita']}")
+        if termino not in texto_partido:
+            continue
+
     mostrados += 1
     badge = obtener_badge_html(item["prob"])
 
@@ -240,4 +262,7 @@ for item in analisis_partidos:
     st.markdown(card_html, unsafe_allow_html=True)
 
 if mostrados == 0:
-    st.warning("Ningún partido de hoy supera el filtro del 55%. Desactiva el interruptor superior para ver todos los juegos.")
+    if termino:
+        st.info(f"No se encontraron partidos con **'{busqueda.strip()}'** en {seleccion_nombre}.")
+    else:
+        st.warning("Ningún partido de hoy supera el filtro del 55%. Desactiva el interruptor superior para ver todos los juegos.")
