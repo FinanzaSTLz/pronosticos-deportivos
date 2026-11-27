@@ -17,58 +17,31 @@ ENDPOINTS = {
     "futbol_brasileirao": "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard"
 }
 
-def americana_a_decimal(cuota_us):
-    """Convierte cuota americana (-150, +130) a decimal europea (1.67, 2.30)."""
-    try:
-        val = float(cuota_us)
-        if val > 0:
-            return round((val / 100.0) + 1.0, 2)
-        elif val < 0:
-            return round((100.0 / abs(val)) + 1.0, 2)
-    except (ValueError, TypeError):
-        pass
-    return None
-
 def obtener_cartelera_con_cuotas(liga: str):
-    """Descarga partidos del día junto con las cuotas Moneyline y Over/Under oficiales."""
+    """Descarga los partidos programados del día desde ESPN de forma segura."""
     url = ENDPOINTS.get(liga)
     if not url:
         return []
-    res = requests.get(url, timeout=12).json()
-    eventos = res.get("events", [])
+    try:
+        res = requests.get(url, timeout=12).json()
+    except Exception:
+        return []
+
     partidos = []
+    for ev in res.get("events", []):
+        comp = ev.get("competitions", [{}])[0]
+        competitors = comp.get("competitors", [])
+        if len(competitors) < 2:
+            continue
 
-    for ev in eventos:
-        comp = ev["competitions"][0]
-        competitors = comp["competitors"]
-        local = next(c["team"]["displayName"] for c in competitors if c["homeAway"] == "home")
-        visita = next(c["team"]["displayName"] for c in competitors if c["homeAway"] == "away")
-
-        cuota_loc = None
-        cuota_vis = None
-        linea_ou = None
-
-        odds_list = comp.get("odds", [])
-        if odds_list:
-            odds = odds_list[0]
-            linea_ou = odds.get("overUnder")
-            ml_home = odds.get("homeTeamOdds", {}).get("moneyLine")
-            ml_away = odds.get("awayTeamOdds", {}).get("moneyLine")
-            cuota_loc = americana_a_decimal(ml_home)
-            cuota_vis = americana_a_decimal(ml_away)
+        local = next((c["team"]["displayName"] for c in competitors if c.get("homeAway") == "home"), None)
+        visita = next((c["team"]["displayName"] for c in competitors if c.get("homeAway") == "away"), None)
+        if not local or not visita:
+            continue
 
         partidos.append({
-            "nombre": ev["name"],
+            "nombre": ev.get("name", f"{local} vs {visita}"),
             "local": local,
-            "visita": visita,
-            "cuota_local": cuota_loc,
-            "cuota_visita": cuota_vis,
-            "linea_ou": linea_ou
+            "visita": visita
         })
     return partidos
-
-if __name__ == "__main__":
-    juegos = obtener_cartelera_con_cuotas("nba")
-    print(f"Partidos encontrados: {len(juegos)}")
-    if juegos:
-        print("Muestra con cuotas:", juegos[0])
