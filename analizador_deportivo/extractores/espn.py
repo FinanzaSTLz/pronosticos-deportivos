@@ -1,4 +1,4 @@
-﻿import requests
+import requests
 
 ENDPOINTS = {
     "nba": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",
@@ -18,7 +18,6 @@ ENDPOINTS = {
 }
 
 def obtener_cartelera_con_cuotas(liga: str):
-    """Descarga los partidos programados del día desde ESPN de forma segura."""
     url = ENDPOINTS.get(liga)
     if not url:
         return []
