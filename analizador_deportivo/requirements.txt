@@ -1,0 +1,7 @@
+﻿streamlit
+requests
+pandas
+scipy
+numpy
+thefuzz
+lxml
